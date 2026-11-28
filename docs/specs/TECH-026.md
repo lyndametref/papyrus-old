@@ -2,11 +2,12 @@
 id: TECH-026
 title: "Distribution Artifact"
 created_date: '2026-11-27T20:35:43Z'
-updated_date: '2026-11-27T20:35:43Z'
+updated_date: '2026-11-28T13:44:02Z'
 labels: []
 references:
   - NFR-003
   - NFR-003.002
+  - REQ-006.002
 status: verified
 ---
 # TECH-026 Distribution Artifact

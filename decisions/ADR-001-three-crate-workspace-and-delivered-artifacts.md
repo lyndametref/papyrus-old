@@ -2,7 +2,7 @@
 id: ADR-001
 title: "Three-Crate Workspace and Delivered Artifacts"
 created_date: '2026-11-27T21:02:42Z'
-updated_date: '2026-11-27T21:02:42Z'
+updated_date: '2026-11-28T13:44:02Z'
 labels: []
 references: []
 superseded_by: null
@@ -10,7 +10,7 @@ superseded_by: null
 # ADR-001 Three-Crate Workspace and Delivered Artifacts
 
 ## Status
-proposed
+accepted
 
 ## Decision
 

@@ -2,10 +2,11 @@
 id: TECH-020
 title: "Source Tree"
 created_date: '2026-11-27T20:35:41Z'
-updated_date: '2026-11-27T20:35:41Z'
+updated_date: '2026-11-28T13:44:02Z'
 labels: []
 references:
   - NFR-003.001
+  - REQ-006.002
 status: verified
 ---
 # TECH-020 Source Tree
