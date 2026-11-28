@@ -2,7 +2,7 @@
 id: TECH-006
 title: "Record Categories, Record Types, and Configuration Validation"
 created_date: '2026-11-27T20:35:36Z'
-updated_date: '2026-11-28T07:46:59Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-007
@@ -26,9 +26,9 @@ Covers the three record categories, their statuses and lifecycles, the `document
 
 ## Lifecycles
 
-- **Task.** `statuses` and `default_status` are configurable. A new task starts at the configured default task status. The final task status is the last entry of the configured list, and a task is unfinished when its status is not that final status.
-- **Milestone, release.** Fixed: `open` -> `closed`, with a new milestone starting `open`; `planned` -> `released`, with a new release starting `planned`. Archived is a file position, not a status value.
-- **Decision.** Fixed statuses: `proposed`, `accepted`, `rejected`, `deprecated`, `superseded`. Accepted transitions: `proposed` -> `accepted`, `proposed` -> `rejected`, `accepted` -> `deprecated`, `accepted` -> `superseded`. Archiving moves the file and keeps the status.
+- **Task.** `statuses` (name-and-verb pairs) and `default_status` are configurable. A new task starts at the configured default task status. The final task status is the last declared status, and a task is unfinished when its status is not that final status.
+- **Milestone, release.** Fixed and reversible: `open` -> `closed` by `close`, with `reopen` returning `closed` to `open`, and a new milestone starting `open`; `planned` -> `released` by `close`, with `replan` returning `released` to `planned`, and a new release starting `planned`. Archived is a file position, not a status value.
+- **Decision.** Fixed statuses: `proposed`, `accepted`, `rejected`, `deprecated`, `superseded`. Validated transitions: `proposed` -> `accepted`, `proposed` -> `rejected`, `accepted` -> `deprecated`, `accepted` -> `superseded`, and `propose` returning `accepted`, `rejected`, `deprecated`, or `superseded` to `proposed`. Archiving moves the file and keeps the status.
 - Configuration cannot add, remove, or rename a category, change a fixed lifecycle, change the document storage state, or change the meaning of `active` or `archived`.
 
 
@@ -52,7 +52,7 @@ Covers the three record categories, their statuses and lifecycles, the `document
 
 ## Custom Workflow Statuses
 
-- A document type may declare custom statuses in `statuses`; such a status is a front-matter value only. It moves no file, defines no per-status folder, introduces no lifecycle, and changes nothing about listing, archiving, or deleting.
+- A document type may declare custom statuses in `statuses` as a list of name-and-verb pairs; both members of a pair are required. Such a status is a front-matter value only. It moves no file, defines no per-status folder, introduces no lifecycle, and changes nothing about listing, archiving, or deleting.
 - A record carrying a custom status stays a non-archived record in the type directory, remains listed, and remains archivable and deletable.
 - A new record starts at the type's `default_status` when one is configured, otherwise at `active`.
 
@@ -62,14 +62,16 @@ Covers the three record categories, their statuses and lifecycles, the `document
 - `archived` is not a status value and is never a declared status.
 - An empty `statuses` list is valid and leaves `active` as the only workflow status.
 - Custom statuses exist only for front-matter-backed document types.
-- A `formatted-record` type uses fixed HTML-metadata states `draft` and `approved`, declares no custom status, and has no `status` verb; archiving moves the file and changes no state.
+- A `formatted-record` type uses fixed HTML-metadata states `draft` and `approved`, declares no custom status, and has no generic `status` verb; its states are set only by the requirement-defined verbs `draft` and `approve`, and archiving moves the file and changes no state.
 
-## The `status` Verb
+## Status Verbs
 
-- `papyrus <document-slug> status <ID> <VALUE>` sets the front-matter status to `<VALUE>`, a declared custom status, changes nothing else, and refreshes `updated_date`.
-- It never archives. The value `archived` is rejected as a status with a validation outcome, and no file moves.
-- An archived record is rejected with a validation outcome naming it as archived; nothing changes and nothing is restored.
-- No field option sets a status; a `formatted-record` state is set only by `edit --status approved`.
+- Every declared status is set only by its own verb, `papyrus <document-slug> <verb> <ID>`, taken from the status's configuration pair.
+- For a configured type every transition is allowed: a verb is accepted from any status, including the initial one.
+- A status verb changes nothing but the status and refreshes `updated_date`.
+- A status verb applied to an archived record is rejected with a validation outcome naming it as archived; nothing changes and nothing is restored.
+- No field option sets a status; a `formatted-record` state is set only by its `draft` and `approve` verbs.
+- Validation rejects a `statuses` pair without a `name` or a `verb`, a duplicate name, a duplicate verb, or a verb that is a reserved name, a built-in command name, or otherwise invalid.
 
 ## The `document_types` Map
 
@@ -104,7 +106,7 @@ An entry is a mapping that accepts these keys:
 | `record_name` | singular display name used by navigation and headings |
 | `plural` | plural display name used by list and section headings |
 | `summary` | short note shown with the type in the inventory |
-| `statuses`, `default_status` | custom workflow statuses and start status |
+| `statuses`, `default_status` | custom workflow statuses as name-and-verb pairs, and start status |
 | `slots` | ordered list of slot names rendered in the shared list row for this type |
 | `fields` | field sequence or empty list |
 | `field_defaults` | field key to value written on create when absent |
@@ -142,7 +144,7 @@ Configuration validation reports every diagnostic in one deterministic pass and 
 
 Reserved keys for field keys and front-matter keys: `id`, `title`, `status`, `labels`, `references`, `created_date`, `updated_date`, `group`, `version`, `kind`, `form`, `path`, `metadata`.
 
-**Statuses.** Rejected: a `statuses` list with duplicates, with `active` or `archived`, or with an invalid name; a `default_status` that is `archived` or neither `active` nor declared; any `statuses` or `default_status` on a `formatted-record`.
+**Statuses.** Rejected: a `statuses` pair without `name` or `verb`, a duplicate status name or verb, a verb that is a reserved or built-in command name, `active` or `archived` declared as a status, or an invalid name; a `default_status` that is `archived` or neither `active` nor a declared status name; any `statuses` or `default_status` on a `formatted-record`.
 
 **Location.** A diagnostic names `document_types.<slug>.<path>`, with field paths in keyed `<role>.fields[<key>].heading` or indexed `<role>.fields[<index>].required` form. `<key>` is any field key the type declares; no field key is reserved by the selector grammar.
 

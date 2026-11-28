@@ -2,7 +2,7 @@
 id: TECH-008
 title: Seed
 created_date: '2026-11-27T20:35:37Z'
-updated_date: '2026-11-27T20:35:37Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-001.006
@@ -35,7 +35,7 @@ Defines the Seed as a compile-time configuration of the system: one configuratio
 | `bdr` | `BDR` | `bdr` |
 
 - A decision-type entry declares no criticality and no status list; every decision type uses the fixed decision status vocabulary (REQ-004.002).
-- A document-type entry carries its model, field sequence, identifier prefix, directory, custom workflow status set, list slots, and field defaults.
+- A document-type entry carries its model, field sequence, identifier prefix, directory, custom workflow statuses as name-and-verb pairs, list slots, and field defaults.
 - A decision-type entry carries its prefix and directory; the status vocabulary is shared and fixed and is never an entry value.
 - Criticality is not part of the file: it is a requirement attribute of the built-in type, not a configuration key.
 - The document-type entries are not restated here; the file's contents, bounded by REQ-005.016, are the definition.

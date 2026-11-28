@@ -2,7 +2,7 @@
 id: TECH-016
 title: "Browser Editing and Metadata Maintenance"
 created_date: '2026-11-27T20:35:39Z'
-updated_date: '2026-11-28T07:56:54Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-005.011
@@ -50,7 +50,7 @@ Covers the browser edit surface for a document record: the controls it derives f
 - `updated_date` is refreshed by every write, including a browser save (REQ-005.011).
 - `id` is generated and stable (REQ-005.011).
 - `id`, `created_date`, and `updated_date` have no form control (REQ-005.011).
-- For a Markdown-backed document record, `status` has no edit control; it changes only through the `status` verb, and archiving changes no status. A `formatted-record` state changes only through `edit --status approved` (REQ-005.011).
+- For a Markdown-backed document record, `status` has no edit control; it changes only through the status verbs, and archiving changes no status. A `formatted-record` state changes only through the `draft` and `approve` verbs (REQ-005.011).
 - `labels` and `references` are general repeatable metadata, not fields, for a Markdown-backed record; a `formatted-record` carries `references` only (REQ-005.008, REQ-006.004).
 - Adding front matter to a record that lacks it leaves the body unchanged (REQ-005.011).
 

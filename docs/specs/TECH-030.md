@@ -2,7 +2,7 @@
 id: TECH-030
 title: "Configuration Management"
 created_date: '2026-11-27T20:35:44Z'
-updated_date: '2026-11-27T20:35:44Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-001.002
@@ -75,22 +75,24 @@ Covers the `config` command family, the configuration file model, selectors, val
 - A scalar key is parsed as a YAML scalar.
 - A scalar value is persisted as a YAML scalar; a comma inside a scalar is part of the value.
 - A list-valued key accepts a comma-separated value and is written as a YAML flow sequence with the same values in the same order.
-- The list-valued keys are the task `statuses`, a document type's `statuses`, and `slots`.
+- The only comma-separated list key is `slots`.
+- The task `statuses` and a document type's `statuses` are lists of name-and-verb pairs; they are edited in the configuration file and are never written from a comma-separated value.
 - A comma is always a separator and has no escape form.
-- An empty value for a list-valued key is rejected instead of written.
+- An empty value for a comma-separated key is rejected instead of written.
 - `fields` and the role field sequences are sequences of mappings and are never written from a comma-separated value.
 
 ## Unset Semantics
 
 - `config unset` of a scalar removes the key so that its default applies again.
-- `config unset` of a flat collection — `statuses` or `slots` — removes it so that the collection default applies.
+- `config unset` of a flat collection — `slots` — removes it so that the collection default applies.
+- `config unset` of `statuses` removes the pair list so that the model-level default applies: no custom statuses for a document type, and the built-in task status pairs for the task family.
 - For a document type, the applied default is the model-level default, never a value from a built-in table.
 
 ## Document and Decision Type Entries
 
 - A document type is addressed beneath `document_types.<slug>`; a decision type is addressed beneath `decision_types.<slug>`.
 - Adding or removing a document type, and adding, removing, or reordering a field, is a configuration file edit and not a `config set` operation.
-- The configured task statuses are unique, and the configured default task status is one of them.
+- The configured task statuses are name-and-verb pairs with unique names and unique verbs, and the configured default task status is one of them.
 - A decision type entry declares a `prefix` and a `directory`; presence in the configuration makes the type available.
 - The decision-type slug is the command name, follows the same character and reserved-name rules as a document-type slug, and the status vocabulary is shared by every decision type and is not configurable.
 - A second decision type cannot be added to a project with exactly one type; removing a configured type and changing the prefix of a type that still has decisions are rejected, and no file moves.

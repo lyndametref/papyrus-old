@@ -2,7 +2,7 @@
 id: TECH-009
 title: "Command Dispatch"
 created_date: '2026-11-27T20:35:37Z'
-updated_date: '2026-11-27T20:35:37Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-002.001
@@ -41,7 +41,7 @@ Covers the command tree and the command families of the three record categories:
 
 The three backlog families are built in, use fixed verbs, and take no model or field sequence from configuration (REQ-002.001, REQ-002.005, REQ-002.006).
 
-- Task verbs: `create`, `edit`, `archive`, `restore`, `delete`, `list`, `view`. The task status changes through `edit`; there is no `status` verb.
+- Task verbs: `create`, `edit`, `archive`, `restore`, `delete`, `list`, `view`, plus one verb per configured task status (REQ-001.002); the status verb sets its status, every transition is allowed, and there is no generic `status` verb. No edit option sets the status.
 - Milestone verbs: `create`, `close`, `archive`, `edit`, `delete`, `list`, `view`. `close` moves `open` to `closed`.
 - Release verbs: `create`, `close`, `archive`, `edit`, `delete`, `list`, `view`. `close` moves `planned` to `released`.
 - `restore` exists for tasks only; milestones and releases have no restore verb.
@@ -55,20 +55,20 @@ The verb family of a document type is a function of its record model. It is neve
 | Verb | Availability |
 |---|---|
 | `create`, `list`, `view`, `edit`, `archive`, `delete` | every model |
-| `status <ID> <VALUE>` | `simple-record`, `grouped-record` |
+| one verb per declared workflow status | `simple-record`, `grouped-record` |
 | `create-group`, `--group` on `create` | `grouped-record` |
-| `--status approved` on `edit` | `formatted-record` |
+| `draft` and `approve` verbs | `formatted-record` |
 
 - Two document types of the same model expose the same verb set; their options differ only through their own field sequences.
-- A `formatted-record` type has no `status` verb; `edit --status approved` moves `draft` to `approved` and is its only state transition.
+- A `formatted-record` type has no generic `status` verb; the `approve` and `draft` verbs move the state between `draft` and `approved`.
 - No `deprecate`, no `restore`, and no `supersede` verb exists for documents.
 - `delete` permanently removes a record. An active record is archived first, and confirmation is required unless `--force` is given.
 
 ## Decision command families
 
-- Every decision type exposes the same fixed verbs: `create`, `list`, `view`, `edit`, `accept`, `reject`, `deprecate`, `supersede`, `archive`, and `delete` (REQ-004.001).
+- Every decision type exposes the same fixed verbs: `create`, `list`, `view`, `edit`, `propose`, `accept`, `reject`, `deprecate`, `supersede`, `archive`, and `delete` (REQ-004.001).
 - The command selects the decision type; there is no `--decision-type` option and no shared `decision` command family.
-- A decision type has no `status` verb: each status verb performs exactly one transition, and no `edit` option sets the status (REQ-004.002).
+- A decision type has no generic `status` verb: each status verb performs exactly one validated transition, and no `edit` option sets the status (REQ-004.002).
 - `archive` moves the file and changes no status; only `rejected`, `superseded`, and `deprecated` decisions are archivable (REQ-004.002).
 - Decision commands have fixed options and no field sequence.
 
@@ -81,7 +81,7 @@ The verb family of a document type is a function of its record model. It is neve
 - `title` is not a field: it is the first positional `TITLE` on `create` and `create-group`, `--title` is accepted on `create`, `create-group`, and `edit`, and an edit can never clear it.
 - The `group` link of a member record has no option.
 - `--label` and `--reference` are the general repeatable metadata options and are not fields.
-- No field option sets `status`. A Markdown-backed record's status is written only by `status` and `archive`; a `formatted-record` state only by `edit --status approved`.
+- No field option sets `status`. A Markdown-backed record's status is written only by its status verbs and `archive`; a `formatted-record` state only by the `draft` and `approve` verbs.
 
 ## Help determinism
 

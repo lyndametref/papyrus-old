@@ -2,7 +2,7 @@
 id: TECH-007
 title: "Content Models and Field Schema"
 created_date: '2026-11-27T20:35:36Z'
-updated_date: '2026-11-28T07:51:25Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-005
@@ -51,7 +51,7 @@ Covers the three document models, the identifier shape and field schema of each 
 - The record title is the content of the HTML `<title>` element; it is not a metadata-comment key.
 - Both keys are engine-owned record data; neither is a field, a CLI field option, or a configuration key.
 - The states are exactly `draft` and `approved`; a new record starts `draft`.
-- `edit --status approved` moves `draft` to `approved`. A backwards or skipping transition is rejected, and `--status` accepts no other value.
+- The states are set only by the requirement-defined verbs `approve` (from `draft`) and `draft` (from `approved`); there is no generic `status` verb and no `--status` edit option.
 - Archiving is a file move into `archive/`, not a status value: it is allowed from `draft` or `approved` and changes no status.
 - Papyrus does not version a record.
 

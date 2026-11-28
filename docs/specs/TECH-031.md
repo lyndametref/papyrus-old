@@ -2,7 +2,7 @@
 id: TECH-031
 title: "Record Metadata, Front Matter, and Projection"
 created_date: '2026-11-27T20:35:44Z'
-updated_date: '2026-11-28T07:50:04Z'
+updated_date: '2026-11-28T12:58:40Z'
 labels: []
 references:
   - REQ-001.005
@@ -60,8 +60,8 @@ Covers the front-matter contract, general, reserved, and document keys, serializ
 - `updated_date` is set at creation and refreshed by every write, including a browser save.
 - For a decision record, `updated_date` is refreshed only when the status changes.
 - `id`, `created_date`, and `updated_date` have no command option.
-- For a Markdown-backed document record, `status` has no field-derived create or edit option; a new record starts at its type's `default_status`, or at `active` when none is configured, and changes only through the `status` verb; archiving changes no status.
-- For a `formatted-record`, `status` has no field-derived create or edit option; `edit --status approved` moves `draft` to `approved`, and archiving changes no status.
+- For a Markdown-backed document record, `status` has no field-derived create or edit option; a new record starts at its type's `default_status`, or at `active` when none is configured, and changes only through the status verbs; archiving changes no status.
+- For a `formatted-record`, `status` has no field-derived create or edit option; the `draft` and `approve` verbs move the state, and archiving changes no status.
 - The status of a task, milestone, release, or decision keeps the behaviour of its own category.
 
 ## Adoption and Import
